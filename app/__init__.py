@@ -7,7 +7,7 @@ from .routes import configure_routes
 def create_app():
     app = Flask(__name__)
 
-    UPLOAD_FOLDER = 'uploads'
+    UPLOAD_FOLDER = ''
     app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
     configure_routes(app)

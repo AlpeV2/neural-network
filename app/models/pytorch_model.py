@@ -34,7 +34,7 @@ start = timer()
 
 nb_epoche = 1
 log_interval = 10
-save_path = 'model/modelMNIST.pth'
+save_path = 'app/models/saves/modelMNIST.pth'
 
 # def du reseau
 
@@ -182,7 +182,7 @@ def create_normalized_tensor_from_png(png_path):
 
     return normalized_tensor
     
-def main():
+def main(testtttt):
     
     use_cuda = torch.cuda.is_available()
     use_mps = torch.backends.mps.is_available()
@@ -262,7 +262,7 @@ def main():
     # test une image
     model.eval()
     
-    image_path = 'NILSDOC.png'  # Replace with the path to your 28x28 PNG image
+    image_path = testtttt  # Replace with the path to your 28x28 PNG image
     
     image = Image.open(image_path).convert('L')  # Convert to grayscale
     
@@ -310,7 +310,7 @@ def main():
     plt.xlabel('Class')
     plt.ylabel('Probability')
     plt.show()
-    
+    return predicted_class
 
 
 if __name__ == "__main__":

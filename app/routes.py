@@ -1,7 +1,8 @@
 # app/routes.py
 
-from flask import render_template
-
+from flask import Flask, request, render_template
+import os
+from app.models.pytorch_model import main  # Importez la fonction main
 
 
 def configure_routes(app):
