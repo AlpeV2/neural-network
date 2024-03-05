@@ -3,6 +3,7 @@
 from flask import Flask, request, render_template
 import os
 from app.models.pytorch_model import main  # Importez la fonction main
+from app.models.pokemon import test  # Importez la fonction test
 
 
 def configure_routes(app):
@@ -21,7 +22,7 @@ def configure_routes(app):
             print(file)
             filename = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
             file.save(filename)
-            predictions = main(filename)
+            predictions = test(filename)
             return render_template('result.html', predictions=predictions)
 
 
