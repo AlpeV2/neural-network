@@ -1,0 +1,106 @@
+from modelNN import Chiffre28x28Classification,PokemonCouleurClassification
+import torch 
+from PIL import Image  
+from torchvision import transforms
+from modelNN import pokemon_label
+
+def predictionChiffre(image_path):
+    
+    use_cuda = torch.cuda.is_available()
+    use_mps = torch.backends.mps.is_available()
+    if use_cuda:
+        device = torch.device("cuda")
+    elif use_mps:
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
+    print("Device detected :",device) 
+
+    model = Chiffre28x28Classification().to(device)
+    save = torch.load("mnist.pth")
+    model.load_state_dict(save['model_state_dict'])
+    model.eval()
+
+    image = Image.open(image_path)
+    
+    image.show()
+    # Apply the same transformations as during training
+    transform = transforms.Compose([
+        transforms.Grayscale(),  # Convertir en image en niveaux de gris
+        transforms.functional.invert,  # Inverser les couleurs de l'image
+        transforms.Resize((28, 28)),  # Redimensionner l'image à la taille souhaitée
+        transforms.ToTensor()  # Convertir l'image en tenseur PyTorch
+    ])
+    
+    # Apply transformations to the image
+    input_tensor = transform(image)
+    input_tensor = input_tensor.unsqueeze(0)  # Add batch dimension
+    # If available, move the input tensor to GPU
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    input_tensor = input_tensor.to(device)
+    # Make predictions
+    with torch.no_grad():
+        output = model(input_tensor)
+
+    # Get the predicted class
+    predicted_class = torch.argmax(output).item()
+    return predicted_class
+
+
+
+
+
+
+def predictionPokemonCouleur(image_path):
+    
+    use_cuda = torch.cuda.is_available()
+    use_mps = torch.backends.mps.is_available()
+    if use_cuda:
+        device = torch.device("cuda")
+    elif use_mps:
+        device = torch.device("mps")
+    else:
+        device = torch.device("cpu")
+    print("Device detected :",device) 
+
+    model = PokemonCouleurClassification(len(pokemon_label)).to(device)
+    save = torch.load("pokemon_couleur.pth")
+    model.load_state_dict(save)
+    model.eval()
+
+    image = Image.open(image_path)
+    
+    image.show()
+    # Apply the same transformations as during training
+    transform = transforms.Compose([
+        transforms.Resize((28, 28)),
+        transforms.ToTensor(),
+        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+    ])
+    
+    # Apply transformations to the image
+    input_tensor = transform(image)
+    input_tensor = input_tensor.unsqueeze(0)  # Add batch dimension
+    # If available, move the input tensor to GPU
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    input_tensor = input_tensor.to(device)
+    # Make predictions
+    with torch.no_grad():
+        output = model(input_tensor)
+
+    # Get the predicted class
+        
+    predicted_class = torch.argmax(output).item()
+    return predicted_class
+
+
+def main():
+    print("start")
+    pred = predictionPokemonCouleur("bellsprout.jpg")
+    print("Predicted Class:", pokemon_label[pred])
+
+
+
+
+if __name__ == "__main__":
+    main()
