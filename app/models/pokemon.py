@@ -40,7 +40,7 @@ save_path = 'app/models/saves/retrainmodel.pth'
 data_dir = 'app/data/PokemonData'  # Replace this with the path to your data directory
 # Get a list of class names (folder names in the data directory)
 class_names = [class_name for class_name in os.listdir(data_dir) if os.path.isdir(os.path.join(data_dir, class_name))]
-
+torch.save(str(class_names),"a.txt")
 
 
 # def du reseau
@@ -105,7 +105,7 @@ def create_normalized_tensor_from_png(png_path):
     return normalized_tensor
 
 
-"""
+
 def prediction(path):
     use_cuda = torch.cuda.is_available()
     use_mps = torch.backends.mps.is_available()
@@ -173,7 +173,7 @@ def prediction(path):
     plt.ylabel('Probability')
     plt.show()
     return predicted_class
-"""    
+   
     
 def main():
     
