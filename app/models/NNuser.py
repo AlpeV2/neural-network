@@ -1,7 +1,7 @@
 try:
     from modelNN import Chiffre28x28Classification,PokemonCouleurClassification,save_path_mnist,save_path_pokemon_color,pokemon_label
 except:
-    from app.models.modelNN import Chiffre28x28Classification,PokemonCouleurClassification,save_path_mnist,save_path_pokemon_color
+    from app.models.modelNN import Chiffre28x28Classification,PokemonCouleurClassification,save_path_mnist,save_path_pokemon_color,pokemon_label
 import torch 
 from PIL import Image  
 from torchvision import transforms
@@ -97,13 +97,13 @@ def predictionPokemonCouleur(image_path):
     # Get the predicted class
         
     predicted_class = torch.argmax(output).item()
-    return predicted_class
+    return pokemon_label[predicted_class]
 
 
 def main():
     print("start")
     pred = predictionPokemonCouleur("bellsprout.jpg")
-    print("Predicted Class:", pokemon_label[pred])
+    print("Predicted Class:", pred)
 
 
 
