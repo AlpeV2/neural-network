@@ -5,7 +5,7 @@ from .routes import configure_routes
 
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(__name__, static_url_path="/static")
 
     UPLOAD_FOLDER = ''
     app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER

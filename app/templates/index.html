@@ -7,7 +7,12 @@
     <title>Upload Image</title>
 </head>
 <body onload="init()">
+    {% for image in listeChemin %}
+    <img src="{{ image }}" alt="Image aléatoire">
+{% endfor %}
     <script type="text/javascript">
+        
+
         var canvas, ctx, flag = false,
             prevX = 0,
             currX = 0,
@@ -166,7 +171,10 @@
         </a>
         <input type="submit" value="save" id="btn" size="30" onclick="save()" style="position:absolute;top:55%;left:10%;">
         <input type="submit" value="clear" id="clr" size="23" onclick="erase()" style="position:absolute;top:55%;left:15%;"> 
-        
+        <ul id="listePokemon" class="no-bullets">
+            <li>salut</li>
+        </ul>
         <script type="text/javascript">
+        
 </body>
 </html>
