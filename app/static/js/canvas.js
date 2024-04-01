@@ -87,6 +87,12 @@ function save() {
     var img = canvas.toDataURL("image/jpeg");
     //document.getElementById("canvas").src = img;
     document.getElementById("imageOutput").src = img;
+
+    var imageData = canvas.toDataURL();
+    document.getElementById('image_data').value = imageData;
+
+
+
     //document.getElementById("download-link").click();
 }
 
@@ -102,6 +108,7 @@ window.onload = function() {
         let label = i.querySelector(".image-name").textContent;
         i.addEventListener("click",() => pokemonToImgRef(img.src,label));
     }
+    save();
 };
 
 function pokemonToImgRef(image,label) {

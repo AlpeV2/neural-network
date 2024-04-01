@@ -4,7 +4,9 @@ from flask import Flask, request, render_template
 import os
 import random
 from app.models.NNuser import predictionChiffre,predictionPokemonCouleur  # Importez la fonction test
-
+from PIL import Image
+from io import BytesIO
+import base64
 
 def configure_routes(app):
     @app.route('/')
@@ -24,11 +26,26 @@ def configure_routes(app):
             return 'No file part'
         file = request.files['file']
         if file.filename == '':
-            return 'No selected file'
+            image_data = request.form['image_data']
+            image_data = image_data.split(",")[1]
+            image_binary = BytesIO(base64.b64decode(image_data))
+            image = Image.open(image_binary)
+            filename = os.path.join(app.config['UPLOAD_FOLDER'], "canvas.png")
+            image.save(filename)
+            #predictions = predictionChiffre(filename)
+            predictions = predictionPokemonCouleur(filename)
+            rep="./app/static/PokemonData/"
+            image_paths = [os.path.join('static/PokemonData/'+predictions, filename) for filename in os.listdir(rep+'/'+predictions)] 
+            random_image=random.sample(image_paths,1)
+            image_preview = random_image[0]
+            print(image_preview,filename)
+            return render_template('result.html', predictions=predictions,image=image_preview,filename="static/imageUpload/canvas.png")
         if file:
             print(file)
             filename = os.path.join(app.config['UPLOAD_FOLDER'], file.filename)
+            canvas = os.path.join(app.config['UPLOAD_FOLDER'], "canvas.png")
             file.save(filename)
+            file.save(canvas)
             #predictions = predictionChiffre(filename)
             predictions = predictionPokemonCouleur(filename)
             rep="./app/static/PokemonData/"
