@@ -1,180 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./static/css/index.css">
-    <title>Upload Image</title>
-</head>
-<body onload="init()">
-    {% for image in listeChemin %}
-    <img src="{{ image }}" alt="Image aléatoire">
-{% endfor %}
-    <script type="text/javascript">
-        
-
-        var canvas, ctx, flag = false,
-            prevX = 0,
-            currX = 0,
-            prevY = 0,
-            currY = 0,
-            dot_flag = false;
-    
-        var x = "black",
-            y = 2;
-        
-        function init() {
-            canvas = document.getElementById('can');
-            ctx = canvas.getContext("2d");
-            w = canvas.width;
-            h = canvas.height;
-            ctx.fillStyle = "white";
-            ctx.fillRect(0, 0, w, h);
-        
-            canvas.addEventListener("mousemove", function (e) {
-                findxy('move', e)
-            }, false);
-            canvas.addEventListener("mousedown", function (e) {
-                findxy('down', e)
-            }, false);
-            canvas.addEventListener("mouseup", function (e) {
-                findxy('up', e)
-            }, false);
-            canvas.addEventListener("mouseout", function (e) {
-                findxy('out', e)
-            }, false);
-        }
-        function color(obj) {
-            switch (obj.id) {
-                case "green":
-                    x = "green";
-                    break;
-                case "blue":
-                    x = "blue";
-                    break;
-                case "red":
-                    x = "red";
-                    break;
-                case "yellow":
-                    x = "yellow";
-                    break;
-                case "orange":
-                    x = "orange";
-                    break;
-                case "black":
-                    x = "black";
-                    break;
-                case "white":
-                    x = "white";
-                    break;
-            }
-            if (x == "white") y = 14;
-            else y = 2;
-        
-        }
-        
-        function draw() {
-            ctx.beginPath();
-            ctx.moveTo(prevX, prevY);
-            ctx.lineTo(currX, currY);
-            ctx.strokeStyle = x;
-            ctx.lineWidth = y;
-            ctx.stroke();
-            ctx.closePath();
-        }
-        
-       
-        
-        function draw() {
-            ctx.beginPath();
-            ctx.moveTo(prevX, prevY);
-            ctx.lineTo(currX, currY);
-            ctx.strokeStyle = x;
-            ctx.lineWidth = y;
-            ctx.stroke();
-            ctx.closePath();
-        }
-        
-        function erase() {
-            var m = confirm("Want to clear");
-            if (m) {
-                ctx.clearRect(0, 0, w, h);
-                document.getElementById("canvasimg").style.display = "none";
-                ctx.fillStyle = "white";
-                ctx.fillRect(0, 0, w, h);
-            }
-        }
-        
-        function save() {
-            document.getElementById("canvasimg").style.border = "2px solid";
-            var dataURL = canvas.toDataURL("image/jpeg");
-            document.getElementById("canvasimg").src = dataURL;
-            document.getElementById("download-link").href = dataURL;
-            document.getElementById("download-link").click();
-        }
-        
-        function findxy(res, e) {
-            if (res == 'down') {
-                prevX = currX;
-                prevY = currY;
-                currX = e.clientX - canvas.offsetLeft;
-                currY = e.clientY - canvas.offsetTop;
-        
-                flag = true;
-                dot_flag = true;
-                if (dot_flag) {
-                    ctx.beginPath();
-                    ctx.fillStyle = x;
-                    ctx.fillRect(currX, currY, 2, 2);
-                    ctx.closePath();
-                    dot_flag = false;
-                }
-            }
-            if (res == 'up' || res == "out") {
-                flag = false;
-            }
-            if (res == 'move') {
-                if (flag) {
-                    prevX = currX;
-                    prevY = currY;
-                    currX = e.clientX - canvas.offsetLeft;
-                    currY = e.clientY - canvas.offsetTop;
-                    draw();
-                }
-            }
-        }
-        </script>
-    <header>
-        <h1>Upload Image</h1>
-    </header>
-    <main>
-         <aside>
-            <h3>Upload Image</h3>
-            <form action="/upload" method="post" enctype="multipart/form-data">
-                <input type="file" name="file" id="file">
-                <input type="submit" value="Upload">
-            </form>
-        </aside>
-    </main>
-    <canvas id="can" width="400" height="400" style="position:absolute;top:10%; left:10%;border:2px solid;"></canvas>
-        <div style="position:absolute;top:10.5%;left:10%;">Choose Color</div>
-        <div style="position:absolute;top:13%;left:10.5%;width:10px;height:10px;background:green;" id="green" onclick="color(this)"></div>
-        <div style="position:absolute;top:13%;left:11.5%;width:10px;height:10px;background:blue;" id="blue" onclick="color(this)"></div>
-        <div style="position:absolute;top:13%;left:12.5%;width:10px;height:10px;background:red;" id="red" onclick="color(this)"></div>
-        <div style="position:absolute;top:13%;left:13.5%;width:10px;height:10px;background:yellow;" id="yellow" onclick="color(this)"></div>
-        <div style="position:absolute;top:13%;left:14.5%;width:10px;height:10px;background:orange;" id="orange" onclick="color(this)"></div>
-        <div style="position:absolute;top:13%;left:15.5%;width:10px;height:10px;background:black;" id="black" onclick="color(this)"></div>
-        <div style="position:absolute;top:10.5%;left:20%;">Gomme</div>
-        <div style="position:absolute;top:13%;left:20.5%;width:15px;height:15px;background:white;border:2px solid;" id="white" onclick="color(this)"></div>
-        <a id="download-link" href="" download="image.png" style="display:none;position:absolute;top:10%;left:52%;">
-            <img id="canvasimg" style="border:2px solid;">
-        </a>
-        <input type="submit" value="save" id="btn" size="30" onclick="save()" style="position:absolute;top:55%;left:10%;">
-        <input type="submit" value="clear" id="clr" size="23" onclick="erase()" style="position:absolute;top:55%;left:15%;"> 
-        <ul id="listePokemon" class="no-bullets">
-            <li>salut</li>
-        </ul>
-        <script type="text/javascript">
-        
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="./static/css/index.css">
+        <link rel="stylesheet" href="./static/css/styleCanvas.css">
+        <script src="./static/js/canvas.js" defer></script>
+        <title>Upload Image</title>
+    </head>
+    <body onload="init()">
+        <header>
+            <h1>Pokemon Project ZZZ</h1>
+        </header>
+        <main>
+            
+            <div id="dessin">
+                <div id="drawDiv">
+                    <canvas id="canvas" width="500" height="500"></canvas>
+                    <div id="optionDiv">
+                        <label for="color">Color:</label>
+                        <input type="color" id="color" value="#FFFFFF">
+                        <label for="fill">Fill:</label>
+                        <input type="checkbox" id="fill">
+                        <label for="brushSize">Brush Size:</label>
+                        <input type="range" id="brushSize" min="1" max="150" value="5">
+                        <button id="clear">Clear</button>
+                    </div>
+                    <div id="colorPalette">
+                        <div class="colorOption" style="background-color: rgb(186, 68, 68);"></div>
+                        <div class="colorOption" style="background-color: rgb(52, 196, 52);"></div>
+                        <div class="colorOption" style="background-color: rgb(28, 28, 190);"></div>
+                        <div class="colorOption" style="background-color: rgb(236, 236, 27);"></div>
+                        <div class="colorOption" style="background-color: rgb(228, 156, 21);"></div>
+                        <div class="colorOption" style="background-color: rgb(136, 4, 136);"></div>
+                    </div>
+                    <input type="submit" value="save" id="btn" size="30" onclick="save()">
+                    <img id="imageOutput" src="" alt="pas encore enregistrer" hidden></img>
+                </div>
+                <div id="drawDiv">
+                    <img id="imageRef" alt="pas encore référencé"></img>
+                    <div id="labelRef"></div>
+                </div>
+            </div>
+            <div id="upload">
+                <h3>Upload Image</h3>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" id="file">
+                    <input type="submit" value="Upload">
+                </form>
+            </div>
+            
+            
+            <div class="gallery">
+                {% for nom,image in listeChemin %}
+                    <div class="image-container">
+                        <img src="{{ image }}" alt="Image aléatoire" id="pokShow">
+                      <div class="image-name">{{ nom }}</div>
+                    </div>
+                {% endfor %}
+                
+                
+            </div>
+        </main>
+    </body>
 </html>

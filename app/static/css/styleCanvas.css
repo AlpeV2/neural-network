@@ -1,0 +1,51 @@
+#canvas {
+    border: 2px solid black;
+    cursor: crosshair;
+}
+
+
+
+#drawDiv {
+    display: inline-block; /* Définit le conteneur comme un bloc en ligne */
+    padding: 20px; /* Espace intérieur du conteneur */
+    box-sizing: border-box; /* Inclut la taille des bordures et du padding dans la largeur totale */
+    background-color: #ffffff; /* Couleur de fond du conteneur */
+    border: 1px solid #3f3f3f; /* Bordure du conteneur */
+    border-radius: 10px; /* Coins arrondis du conteneur */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ombre portée du conteneur */
+    margin: 10px; /* ou toute autre marge souhaitée */
+    text-align: center;
+    height: 675px;
+    width: 550px;
+}
+#colorPalette {
+    display: flex;
+    flex-direction: row;
+    border: 1px solid black;
+    margin-left: 10px;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.colorOption {
+    width: 20px;
+    height: 20px;
+    margin: 2px;
+    cursor: pointer;
+}
+#optionDiv {
+    
+    padding: 5px; /* Espace intérieur du conteneur */
+    box-sizing: border-box; /* Inclut la taille des bordures et du padding dans la largeur totale */
+    background-color: #ffffff; /* Couleur de fond du conteneur */
+    border: 1px solid #3f3f3f; /* Bordure du conteneur */
+    border-radius: 10px; /* Coins arrondis du conteneur */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ombre portée du conteneur */
+}
+div {
+    margin-top: 5px; /* espace de 10 pixels en haut */
+    margin-right: 5px; /* espace de 20 pixels à droite */
+    margin-bottom: 5px; /* espace de 15 pixels en bas */
+    margin-left: 5px; /* espace de 30 pixels à gauche */
+    /* Autres styles */
+}

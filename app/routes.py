@@ -15,7 +15,7 @@ def configure_routes(app):
         for i in pokemon_label:
             image_paths = [os.path.join('static/PokemonData/'+i, filename) for filename in os.listdir(rep+'/'+i)] 
             random_image=random.sample(image_paths,1)
-            listeChemin.append(random_image[0])
+            listeChemin.append((i,random_image[0]))
         return render_template('index.html',listeChemin=listeChemin)
 
     @app.route('/upload', methods=['POST'])
