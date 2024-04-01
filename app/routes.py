@@ -31,6 +31,11 @@ def configure_routes(app):
             file.save(filename)
             #predictions = predictionChiffre(filename)
             predictions = predictionPokemonCouleur(filename)
-            return render_template('result.html', predictions=predictions)
+            rep="./app/static/PokemonData/"
+            image_paths = [os.path.join('static/PokemonData/'+predictions, filename) for filename in os.listdir(rep+'/'+predictions)] 
+            random_image=random.sample(image_paths,1)
+            image_preview = random_image[0]
+            print(image_preview,filename)
+            return render_template('result.html', predictions=predictions,image=image_preview,filename="static/imageUpload/"+file.filename)
 
 

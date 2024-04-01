@@ -74,9 +74,8 @@ def predictionPokemonCouleur(image_path):
     model.load_state_dict(save)
     model.eval()
 
-    image = Image.open(image_path)
+    image = Image.open(image_path).convert("RGB")
     
-    image.show()
     # Apply the same transformations as during training
     transform = transforms.Compose([
         transforms.Resize((28, 28)),
@@ -97,6 +96,7 @@ def predictionPokemonCouleur(image_path):
     # Get the predicted class
         
     predicted_class = torch.argmax(output).item()
+    image.close()
     return pokemon_label[predicted_class]
 
 
