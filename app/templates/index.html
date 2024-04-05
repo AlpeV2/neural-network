@@ -33,8 +33,13 @@
                         <div class="colorOption" style="background-color: rgb(236, 236, 27);"></div>
                         <div class="colorOption" style="background-color: rgb(228, 156, 21);"></div>
                         <div class="colorOption" style="background-color: rgb(136, 4, 136);"></div>
+                        <div class="colorOption" style="background-color: rgb(0, 0, 0);"></div>
+                        <div class="colorOption" style="background-color: rgb(255, 255, 255);"></div>
                     </div>
-                    <input type="submit" value="save" id="btn" size="30" onclick="save()">
+                    <a id="download-link" href="" download="image.png">
+                        <img id="canvasimg" style="border:2px solid;" hidden>
+                    </a>
+                    <input type="submit" value="save" id="btn" size="30" onclick="save_on_pc()">
                     <img id="imageOutput" src="" alt="pas encore enregistrer" hidden></img>
                 </div>
                 <div id="drawDiv">

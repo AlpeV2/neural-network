@@ -7,6 +7,7 @@ pokemon_label = ['Abra', 'Aerodactyl', 'Alakazam', 'Alolan Sandslash', 'Arbok', 
 pokemon_data_path = '../data/PokemonData'  
 save_path_mnist = 'app/models/saves/mnist.pth'
 save_path_pokemon_color = 'app/models/saves/retrainmodel.pth'
+save_path_pokemon_without_color = 'app/models/saves/pokemon_sans_couleurs.pth'
 
 class PokemonCouleurClassification(nn.Module):
     def __init__(self, num_classes):
@@ -27,7 +28,25 @@ class PokemonCouleurClassification(nn.Module):
         x = self.fc2(x)
         return x
     
+class PokemonSansCouleurClassification(nn.Module):
+    def __init__(self, num_classes):
+        super(PokemonSansCouleurClassification, self).__init__()
+        self.conv1 = nn.Conv2d(1, 64, kernel_size=3, stride=1, padding=1)
+        self.conv2 = nn.Conv2d(64, 128, kernel_size=3, stride=1, padding=1)
+        self.conv3 = nn.Conv2d(128, 256, kernel_size=3, stride=1, padding=1)
+        self.pool = nn.MaxPool2d(kernel_size=2, stride=2, padding=0)
+        self.fc1 = nn.Linear(2304, 512)
+        self.fc2 = nn.Linear(512, num_classes)
 
+    def forward(self, x):
+        x = self.pool(F.relu(self.conv1(x)))
+        x = self.pool(F.relu(self.conv2(x)))
+        x = self.pool(F.relu(self.conv3(x)))
+        x = x.view(-1, 2304)
+        x = F.relu(self.fc1(x))
+        x = self.fc2(x)
+        return x
+    
 
 
 class Chiffre28x28Classification(nn.Module):

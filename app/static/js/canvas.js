@@ -44,6 +44,7 @@ function draw(e) {
 
 function stopDrawing(e) {
     isDrawing = false;
+    save();
 }
 
 function stopDrawingMouseOut(e) {
@@ -87,15 +88,19 @@ function save() {
     var img = canvas.toDataURL("image/jpeg");
     //document.getElementById("canvas").src = img;
     document.getElementById("imageOutput").src = img;
-
     var imageData = canvas.toDataURL();
     document.getElementById('image_data').value = imageData;
-
-
-
     //document.getElementById("download-link").click();
 }
 
+function save_on_pc()
+{
+    document.getElementById("canvasimg").style.border = "2px solid";
+    var dataURL = canvas.toDataURL("image/jpeg");
+    document.getElementById("canvasimg").src = dataURL;
+    document.getElementById("download-link").href = dataURL;
+    document.getElementById("download-link").click();
+}
 
 
 

@@ -3,7 +3,7 @@
 from flask import Flask, request, render_template
 import os
 import random
-from app.models.NNuser import predictionChiffre,predictionPokemonCouleur  # Importez la fonction test
+from app.models.NNuser import predictionChiffre,predictionPokemonCouleur,predictionPokemonSansCouleur  # Importez la fonction test
 from PIL import Image
 from io import BytesIO
 import base64
@@ -47,7 +47,8 @@ def configure_routes(app):
             file.save(filename)
             file.save(canvas)
             #predictions = predictionChiffre(filename)
-            predictions = predictionPokemonCouleur(filename)
+            #predictions = predictionPokemonCouleur(filename)
+            predictions = predictionPokemonSansCouleur(filename)
             rep="./app/static/PokemonData/"
             image_paths = [os.path.join('static/PokemonData/'+predictions, filename) for filename in os.listdir(rep+'/'+predictions)] 
             random_image=random.sample(image_paths,1)
