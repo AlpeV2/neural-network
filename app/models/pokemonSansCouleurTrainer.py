@@ -1,4 +1,4 @@
-from modelNN import pokemon_label,pokemon_data_path, PokemonSansCouleurClassification
+from modelNN import pokemon_label,pokemon_data_path, PokemonSansCouleurClassification,pokemon_label_test
 from trainNN import *
 from torchvision import datasets, transforms
 import torch.optim as optim
@@ -8,8 +8,8 @@ import torch.nn as nn
 from PIL import Image
 import numpy as np
 
-save_path = 'saves/pokemon_sans_couleurs.pth'
-nb_epoche = 1
+save_path = 'saves/pokemon_sans_couleurs1.pth'
+nb_epoche = 5
 
 def pokemonSansCouleurTrain():
     
@@ -26,7 +26,6 @@ def pokemonSansCouleurTrain():
     else:
         device = torch.device("cpu")
     print("Device detected :",device)
-    device = torch.device("cpu")  
     
     train_kwargs = {'batch_size': 64}
     test_kwargs = {'batch_size': 64}
@@ -49,8 +48,8 @@ def pokemonSansCouleurTrain():
     data_dir = pokemon_data_path
 
 
-    train_dataset = datasets.ImageFolder(root=data_dir, transform=transform)
-    test_dataset = datasets.ImageFolder(root=data_dir, transform=transform)
+    train_dataset = datasets.ImageFolder(root="../static/pokemon", transform=transform)
+    test_dataset = datasets.ImageFolder(root="../static/PokemonData", transform=transform)
     
     train_loader = torch.utils.data.DataLoader(train_dataset,**train_kwargs)
     test_loader = torch.utils.data.DataLoader(test_dataset,**test_kwargs)
@@ -60,7 +59,7 @@ def pokemonSansCouleurTrain():
     
     
     # utilisation du bon composant 
-    model = PokemonSansCouleurClassification(150).to(device)
+    model = PokemonSansCouleurClassification(len(pokemon_label_test)).to(device)
     #model.load_state_dict(torch.load(save_path))
     
     # Adadelta ou SGD
@@ -68,7 +67,7 @@ def pokemonSansCouleurTrain():
     # momentum % : le momentum permet au modèle de conserver une "mémoire" de la direction des itérations précédentes
         # 0 signifie pas de momentum et 1 signifie un momentum complet
     criterion = nn.CrossEntropyLoss()
-    optimizer = optim.Adam(model.parameters(), lr=0.00001)
+    optimizer = optim.Adam(model.parameters(), lr=0.1)
     
     for epoch in range(nb_epoche):
         model.train()  # Mettre le modèle en mode d'entraînement
