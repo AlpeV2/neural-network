@@ -98,6 +98,8 @@ def predictionPokemonCouleur(image_path):
     predicted_class = torch.argmax(output).item()
     image.close()
     return pokemon_label[predicted_class]
+
+
 def predictionPokemonSansCouleur(image_path):
     
     use_cuda = torch.cuda.is_available()
@@ -122,7 +124,7 @@ def predictionPokemonSansCouleur(image_path):
         transforms.Resize((28, 28)),
         transforms.Grayscale(),
         transforms.ToTensor(),
-        transforms.Normalize((0.5), (0.5))
+        transforms.Normalize((0.5),(0.5))
     ])
     
     # Apply transformations to the image
